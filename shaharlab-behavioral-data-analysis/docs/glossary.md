@@ -1,0 +1,31 @@
+# Glossary
+
+Every term Shahar-Lab uses in one place. Alphabetical.
+
+| Term | Meaning |
+|---|---|
+| `artifacts/` | Machine-readable files inside a job-folder: fits, prepared data frames. You never open them. |
+| `ASSUMED[...]` | A comment the agent leaves in the code wherever it chose something you had not specified. |
+| **Build** | The level for a request that creates a job-folder. Malka runs it. |
+| **collected-data** | The data exactly as the testing machine produced it. Read-only, forever. |
+| `code/` | The numbered R scripts of a job-folder, one step each, 50–80 lines. |
+| **Confirm** | The level for a change to a reserved value in a folder that exists: one sentence, one yes. |
+| **craft skill** | A skill that knows how to make one deliverable: `preprocessing`, `figures`, `bayesian-regression`, `descriptives`, `computational-models`, `simulation-studies`. `project-setup` and `code-walkthrough` sit beside them as utilities, and `malka` is the protocol. |
+| **Direct** | The level for everything else: questions, fixes, renames, labels. Just done. |
+| **Handback Card** | What you get when a build finishes: files, what to run, what to look at. |
+| **job** | One unit of work. |
+| **job-folder** | The one directory a job writes into. `code/`, `artifacts/`, `output/`, `main.R`, `summary.md`. |
+| **Job Card** | Malka's internal note for one job-folder. You never see it. |
+| **Shahar-Lab rules** | The numbered sections of the project's `CLAUDE.md`. They come from the plugin and are refreshed by `project-setup`. |
+| **main-folder** | One of the five top-level folders: `data/`, `preprocessing/`, `models/`, `analysis/`, `simulation/`. |
+| `main.R` | A job-folder's orchestrator: setup, paths, then one `source()` per step. You run this. |
+| **Malka** | The build protocol: interview, one approval, write, hand back. |
+| **processed-data** | Raw data after exclusions and calculated columns. What analyses read. |
+| **raw-data** | Collected data tidied: real columns only, correct classes, proper `NA`. Shareable. |
+| **researcher** | You. |
+| **reserved set** | The decisions only you make: formula, family, priors, sampling, exclusion criteria and cutoffs, plot type, thresholds, recovery criteria. |
+| **reserved value** | One item of the reserved set. |
+| **Size Comment** | The comment after each line that creates a data frame, tibble, matrix or array: its size and what makes up its rows, as in `# 5550 x 8 (185 people x 2 sessions x 15 items)`. A `?` stands for a number filled in once you have run `main.R`. |
+| **Summary Card** | The plain-English approval at the end of a Malka interview. Nothing is written until you accept it. |
+| `summary.md` | A job-folder's notebook: the approved specification, and findings once you have run it. |
+| **This project** | The section of your `CLAUDE.md` that is yours. A rules refresh never touches it. |

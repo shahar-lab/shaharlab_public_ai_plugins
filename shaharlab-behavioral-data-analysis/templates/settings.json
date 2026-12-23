@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "blockWritesOutsideWorkingDirectories": true,
+    "deny": [
+      "Edit(/data/collected/**)"
+    ],
+    "allow": [
+      "Read(~/.claude/plugins/cache/shaharlab-public/**)",
+      "Glob(~/.claude/plugins/cache/shaharlab-public/**)",
+      "Grep(~/.claude/plugins/cache/shaharlab-public/**)"
+    ]
+  },
+  "enabledPlugins": {
+    "shaharlab-behavioral-data-analysis@shaharlab-public": true
+  }
+}

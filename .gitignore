@@ -1,0 +1,16 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# Claude Code local state
+.claude/settings.local.json
+
+# Obsidian vault state
+.obsidian/
+
+node_modules/
+__pycache__/
+temp/
