@@ -1,7 +1,7 @@
 # Lab rules for this project
 
-<!-- Lab rules version: 0.0.1 -->
-**Lab rules: 0.0.1** (beta) · Shahar-Lab, Tel Aviv University · refresh with the `project-setup` skill.
+<!-- Lab rules version: 0.0.2 -->
+**Lab rules: 0.0.2** (beta) · Shahar-Lab, Tel Aviv University · refresh with the `project-setup` skill.
 
 This file is the project's constitution. It is in context on every request, so it holds the
 rules that apply to all work here and nothing that applies to only one kind of job. The craft —
@@ -18,17 +18,18 @@ yours.
 | Term | Meaning |
 |---|---|
 | researcher | the person prompting you |
-| main-folder | one of the five directories at the project root |
+| main-folder | one of the six directories at the project root |
 | job | one unit of work |
 | job-folder | the directory that one job writes into |
 | collected-data | the data exactly as the testing machine produced it |
 | raw-data | a tidied version: real columns only, correct classes, proper `NA` |
+| takeaways | the overview of the project: documents and figures for people, made from the finished work |
 | processed-data | raw-data after exclusions and calculated columns — what analyses read |
 | reserved value | one of the decisions in section 4, which the researcher makes |
 
-## 2. The five main folders
+## 2. The six main folders
 
-A project has these five top-level folders and no others.
+A project has these six top-level folders and no others.
 
 ```text
 project_root/
@@ -39,7 +40,8 @@ project_root/
 ├── preprocessing/
 ├── models/
 ├── analysis/
-└── simulation/
+├── simulation/
+└── takeaways/
 ```
 
 Read and write permissions are the point of this section. Keeping them is what keeps a
@@ -54,11 +56,18 @@ project's provenance intact.
 | `models/` | `analysis/`, `simulation/` | the researcher, or an approved job |
 | `analysis/` | anyone, for its `output/` | its own job-folder |
 | `simulation/` | anyone, for its `output/` | its own job-folder |
+| `takeaways/` | anyone | whoever the researcher asks, for what they asked |
 
 - `analysis/` reads real data from `data/processed/`.
 - `simulation/` generates its own data and reads nothing from `data/`.
 - `models/` holds model definitions only — the fitting and the evaluation live in the job-folder
   that calls them.
+- `takeaways/` is the big picture of the project: polished, visual documents that people read and
+  share. Presentations, manuscript-ready figures, results brought together across job-folders, and
+  documents that record the whole process live here. It may read any job-folder, `artifacts/`
+  included. New fits and analyses still go in `analysis/` or `simulation/`.
+- **Work in `takeaways/` starts with the researcher**, who says what to make and how. It has no
+  job-folders and no fixed shape, so follow their description and ask about what it leaves open.
 
 ## 3. The job-folder
 
@@ -78,7 +87,7 @@ Every job writes into exactly one job-folder, shaped like this:
   same edit.
 - `preprocessing/` is the only job-folder with subfolders in `output/`:
   `reports-collected/`, `reports-raw/`, `reports-processed/`.
-- `models/` job-folders are the one exception to this shape — they hold only the two model files.
+- `models/` job-folders are the one exception to this shape — they hold only the model's three files.
 
 ### How many job-folders is the work?
 
@@ -149,7 +158,8 @@ machine and stop before writing a new job-folder. Sections 1–4 still govern ev
 2. When a reserved value changes, update `summary.md` in the same change, with one dated line
    saying what changed and why.
 3. Name what the change makes stale. A new cutoff in `preprocessing/` rewrites `data/processed/`,
-   so every `analysis/` folder reading it needs rerunning. Name those folders.
+   so every `analysis/` folder reading it needs rerunning. Name those folders, and anything in
+   `takeaways/` made from them.
 
 ## 6. Writing R here
 

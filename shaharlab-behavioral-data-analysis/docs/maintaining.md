@@ -25,6 +25,14 @@ which is where adherence stays high.
 - Every path named in a runtime file resolves to a file on disk. Plugin files are addressed as
   `${CLAUDE_PLUGIN_ROOT}/...`.
 
+## Testing before a release
+
+1. Write the version you are preparing into `.test-version`, beside this plugin's `README.md`:
+   one line, such as `0.0.3`. Git ignores the file, so it stays on your machine.
+2. In a scratch project, start Claude Code with `--plugin-dir` and the path of your local copy.
+3. Ask "Malka, what version are you?" She answers that she is a test version.
+4. Delete `.test-version` when you release.
+
 ## Releasing
 
 This is the public beta, and its version numbers are its own: it started at 0.0.1. While the

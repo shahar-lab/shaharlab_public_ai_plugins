@@ -13,4 +13,7 @@ desktop.ini
 
 node_modules/
 __pycache__/
+
+# Marks a local copy as a test version; never part of a release
+.test-version
 temp/

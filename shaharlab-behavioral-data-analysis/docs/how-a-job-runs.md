@@ -32,8 +32,8 @@ A new preprocessing pipeline, a new regression, a new recovery study, a clone, a
 1. **Specify** — one job per job-folder.
 2. **Clarify** — Malka asks what the craft skills raise, in groups, with defaults offered. She
    never defaults a reserved value.
-3. **Confirm** — one **Summary Card**, plain English, every value that reaches the code. Nothing
-   is written until you say yes.
+3. **Confirm** — one **Summary Card**: the steps in order, every decision that is yours, and what you
+   get from each step. Nothing is written until you say yes.
 4. **Execute** — in the main conversation, where you watch. Open choices are marked
    `ASSUMED[...]` in the file.
 5. **Hand back** — what was built, what to run, and **what to look at**.

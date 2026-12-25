@@ -2,7 +2,7 @@
   "name": "shaharlab-behavioral-data-analysis",
   "displayName": "Shahar-Lab Behavioral Data Analysis",
   "description": "Beta. Behavioral data analysis in R: preprocessing, brms Bayesian regression, computational models, parameter recovery, figures and descriptives. Shahar-Lab's rules install into the project as CLAUDE.md; the craft lives in skills that load when they are needed; Malka interviews and takes one approval before a new job-folder is built.",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "author": {
     "name": "Shahar-Lab, Tel Aviv University"
   },

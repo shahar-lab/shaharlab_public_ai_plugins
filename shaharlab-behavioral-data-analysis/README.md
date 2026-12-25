@@ -29,7 +29,7 @@ add `cmdstanr`, `posterior`, `tidybayes`, `officer` and `flextable`.
 
 In your project folder:
 
-1. **Set it up** — say *"Set up this project for Shahar-Lab."* You get the five main folders,
+1. **Set it up** — say *"Set up this project for Shahar-Lab."* You get the six main folders,
    `CLAUDE.md` and `.claude/settings.json`.
 2. **Put your data in** — copy the files from the testing machine into `data/collected/`.
 3. **Ask for the work** — *"Build the preprocessing for this study."* Read the Summary Card, say
@@ -59,7 +59,7 @@ analysis.
 | `bayesian-regression` | fit a brms model and check its convergence |
 | `figures` | make any plot — scatter, posterior, dot histogram |
 | `descriptives` | report who took part and what they looked like |
-| `computational-models` | write or change a model definition under `models/` |
+| `computational-models` | write or change a model definition under `models/`, with a one-page walkthrough for students |
 | `simulation-studies` | run a parameter recovery, model simulation or model comparison |
 | `code-walkthrough` | have R code explained one statement at a time |
 

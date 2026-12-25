@@ -20,7 +20,7 @@ Open Claude Code in your project folder and say:
 
 > Set up this project for Shahar-Lab.
 
-You get `CLAUDE.md` (Shahar-Lab's rules, plus a **This project** section you fill in), the five
+You get `CLAUDE.md` (Shahar-Lab's rules, plus a **This project** section you fill in), the six
 **main-folders**, and `.claude/settings.json` (which blocks edits to `data/collected/`).
 
 `CLAUDE.md` is now in context on every request in this project. That is what keeps the rules on
@@ -35,8 +35,8 @@ again, ever.
 
 > Build the preprocessing for this study.
 
-**Malka** opens: she asks what she needs, shows you one **Summary Card** in plain English, and
-waits. Read it. Everything that will appear in the code is on it — every cutoff, every formula.
+**Malka** opens: she asks what she needs, shows you one **Summary Card**, and
+waits. Read it. Every decision that is yours is on it — every cutoff, every formula.
 
 Say yes, and she writes the code. She does not run it.
 

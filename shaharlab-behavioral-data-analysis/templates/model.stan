@@ -1,5 +1,5 @@
 // MODEL: <model_name>
-// Fitting direction: behaviour in, parameters out.
+// Fitting code: behaviour in, parameters out.
 // Varying effects are written non-centred.
 
 data {
@@ -13,7 +13,7 @@ parameters {
 
 transformed parameters {
   // agent-level values: mu + sigma * raw, put on the scale the likelihood needs.
-  // This transform must match what the .R file applies.
+  // This transform must match what the generative code applies.
 }
 
 model {

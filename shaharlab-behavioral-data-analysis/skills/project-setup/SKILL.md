@@ -1,6 +1,6 @@
 ---
 name: project-setup
-description: Sets up a Shahar-Lab project — installs the Shahar-Lab rules as CLAUDE.md and its permissions as .claude/settings.json, creates the five main folders, scaffolds a new job-folder with its main.R and summary.md, or clones an existing job-folder safely. Use when starting a new project, adding a new analysis or simulation folder, copying an analysis, or refreshing a project's lab rules.
+description: Sets up a Shahar-Lab project — installs the Shahar-Lab rules as CLAUDE.md and its permissions as .claude/settings.json, creates the six main folders, scaffolds a new job-folder with its main.R and summary.md, or clones an existing job-folder safely. Use when starting a new project, adding a new analysis or simulation folder, copying an analysis, or refreshing a project's lab rules.
 ---
 
 # Project setup
@@ -24,11 +24,11 @@ own specifics without changing the plugin.
 1. Copy `${CLAUDE_PLUGIN_ROOT}/templates/CLAUDE.md` to the project root as `CLAUDE.md`.
 2. Fill in the **This project** section of `CLAUDE.md` from what the researcher tells you: the
    study, the task, the key variables, anything unusual about the data. Ask when you do not know.
-3. Create the five main folders:
+3. Create the six main folders:
 
    ```text
    data/collected/  data/raw/  data/processed/
-   preprocessing/  models/  analysis/  simulation/
+   preprocessing/  models/  analysis/  simulation/  takeaways/
    ```
 
 4. Create `project.Rproj` if there is none — `here::here()` anchors to it, and every path in the
@@ -75,7 +75,7 @@ The project's copy of the rules carries a version line near the top:
    **This project**.
 3. Replace everything above **This project** with the template's version, and leave **This
    project** exactly as it is. That section is the researcher's.
-4. Say in one line what changed.
+4. Say in one line what changed, and create any main folder from section 2 that the project lacks.
 5. Check `.claude/settings.json` as the section above says. It carries no version line, so this
    step runs on every refresh.
 

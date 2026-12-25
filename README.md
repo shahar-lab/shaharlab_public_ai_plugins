@@ -3,7 +3,7 @@
 Claude Code plugins for behavioral research, from the
 [Shahar-Lab](https://github.com/shahar-lab) at Tel Aviv University.
 
-> **This is a beta (version 0.0.1).** It is an early release, shared so that people can try it
+> **This is a beta (version 0.0.2).** It is an early release, shared so that people can try it
 > and tell us what breaks. Skills, names and rules may change between versions. Check every
 > analysis and pilot every experiment yourself before relying on it.
 

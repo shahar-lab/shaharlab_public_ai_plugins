@@ -1,27 +1,22 @@
-# What goes inside the two files
+# Writing the fitting code
 
-## `[model_name].R` — the generating direction
+The fitting code takes behaviour in and gives estimated parameters out. Read this file when
+writing or changing it. Names follow **Names a student can read** in the skill, and the three
+points it shares with the generative code are in **The two code files have to agree** there.
 
-One function, named for the model:
+Stan is preferred: start from `${CLAUDE_PLUGIN_ROOT}/templates/model.stan`.
 
-```r
-generate_<model_name> <- function(n_subjects, n_trials, params) {
-  # params: one row per agent, one column per parameter
-  # returns: long data frame, one row per trial, columns the .stan data block reads
-}
-```
+## In any language
 
-- **Take parameters as an argument; draw nothing inside.** The population is the simulation
-  study's to draw. A definition that samples its own parameters cannot be used for recovery.
-- **Return the columns the `.stan` data block reads, under the names it reads them by.** The
-  two files are written against one column vocabulary.
-- **Name the scale each parameter arrives on** in a comment, and apply any transform inside
-  the function. Where the function expects a learning rate on the probability scale, the
-  caller passes a probability; where it expects a logit, the function applies `plogis()`
-  itself.
-- **No `set.seed()`.** Reproducibility is the calling study's decision.
+- **Read the columns the generative code returns, under the same names.**
+- **Check the data as it is loaded**, so a malformed input fails at once rather than during the
+  fit.
+- **Build each participant's value from the population values** in one visible place, on the scale
+  the likelihood needs.
+- **Keep the priors together**, apart from the likelihood.
+- **Return the log-likelihood per observation** where the study will compare models.
 
-## `[model_name].stan` — the fitting direction
+## In Stan
 
 The blocks in order, with varying structure written non-centred:
 
