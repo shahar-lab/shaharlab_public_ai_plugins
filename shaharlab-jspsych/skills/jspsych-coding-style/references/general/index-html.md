@@ -40,7 +40,8 @@ creating or regenerating `index.html`, wiring Pavlovia, or changing script load 
   publishes a v8 bridge under a different name.
 - `<head>` load order: jsPsych core + CSS → plugins → jQuery → Pavlovia bridge → global
   CSS override (white background / black text) → experiment stylesheet → `local_dev.js` →
-  `js/config.js` → `js/helpers.js` → `js/setup.js`. Everything in `<head>` only defines
+  `js/config.js` → `js/helpers.js` → `js/question_screens.js` (only with demographic
+  questions) → `js/setup.js`. Everything in `<head>` only defines
   functions and constants — nothing touches the jsPsych instance at parse time.
 - The inline ENVIRONMENT SETUP block creates the globals every phase script relies on:
   the jsPsych instance (`initJsPsych(JSPSYCH_INIT_OPTIONS)`), the setup results from

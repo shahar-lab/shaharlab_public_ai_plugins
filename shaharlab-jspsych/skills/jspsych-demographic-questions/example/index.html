@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Shahar-Lab | Demographic questions example</title>
+
+    <!-- ========================================================= -->
+    <!-- STEP 1: LOAD CORE JSPSYCH ENGINE (FROM WEB)               -->
+    <!-- ========================================================= -->
+    <script src="https://unpkg.com/jspsych@8.2.2"></script>
+    <link href="https://unpkg.com/jspsych@8.2.2/css/jspsych.css" rel="stylesheet" type="text/css" />
+
+
+    <!-- ========================================================= -->
+    <!-- STEP 2: LOAD JSPSYCH PLUGINS (FROM WEB)                   -->
+    <!-- jsPsych 8 pairs with the 2.x plugin line.                 -->
+    <!-- ========================================================= -->
+    <script src="https://unpkg.com/@jspsych/plugin-html-keyboard-response@2.1.0"></script>
+    <script src="https://unpkg.com/@jspsych/plugin-survey-html-form@2.1.0"></script>
+    <!-- (Add more plugins here as needed) -->
+
+
+    <!-- jQuery (CDN, pinned to 2.2.4). Required by the Pavlovia plugin's
+         $.get/$.post/$.ajax calls, even though the experiment code doesn't
+         use jQuery itself. Must load after the jsPsych tags. -->
+    <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
+
+
+    <!-- ========================================================= -->
+    <!-- STEP 3: LOAD PAVLOVIA BRIDGE                              -->
+    <!-- (Note: Causes a harmless 404 error when testing locally)  -->
+    <!-- ========================================================= -->
+    <!-- Hosted by Pavlovia itself and injected into lib/ at deploy time --
+         not vendored in this repo. The 404 is expected and harmless in
+         local dev (PAVLOVIA_PLUGIN_ACTIVATE=false skips building the Pavlovia nodes entirely,
+         so the missing jsPsychPavlovia global is never referenced). -->
+    <script type="text/javascript" src="lib/jspsych-7-pavlovia-2022.1.1.js"></script>
+
+
+    <!-- ========================================================= -->
+    <!-- STEP 4: LOAD CUSTOM STYLES                                -->
+    <!-- ========================================================= -->
+    <style>
+      body {
+        background-color: white !important;
+        color: black;
+      }
+    </style>
+    <link href="css/style.css" rel="stylesheet" type="text/css" />
+
+
+    <!-- ========================================================= -->
+    <!-- STEP 5: LOAD LOCAL-DEV SWITCHES AND SHARED SCRIPTS        -->
+    <!-- ========================================================= -->
+    <!-- local_dev.js (repo root) defines PAVLOVIA_PLUGIN_ACTIVATE and CONFIG_LOCAL_DEV --
+         the only file a researcher edits for a local test run. Then the
+         shared scripts, in dependency order. All of these only define
+         functions/constants; none touch the jsPsych instance at parse
+         time, so they're safe in <head>, before initJsPsych() runs. -->
+    <script src="local_dev.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/helpers.js"></script>
+    <script src="js/question_screens.js"></script>
+    <script src="js/setup.js"></script>
+
+  </head>
+
+  <body></body>
+
+  <script>
+    // ==================================================================
+    // ENVIRONMENT SETUP
+    // ==================================================================
+    // Creating the globals every phase script below relies on: the jsPsych
+    // instance, per-run identifiers, the Pavlovia/local-fallback nodes, and
+    // the shared `timeline` array each phase script pushes its trials onto.
+    const jsPsych = initJsPsych(JSPSYCH_INIT_OPTIONS);
+    const { participantId } = setupExperimentEnvironment(jsPsych);
+    const { pavloviaInit, pavloviaFinish, localSaveTrial } =
+      buildEnvironmentNodes(jsPsych, participantId, !PAVLOVIA_PLUGIN_ACTIVATE);
+
+    let timeline = [];
+    if (PAVLOVIA_PLUGIN_ACTIVATE) timeline.push(pavloviaInit);
+  </script>
+
+  <!-- ==================================================================
+       ASSEMBLE MODULAR TIMELINE
+       One <script> tag per phase, in the blueprint's phase order. Each is
+       a plain top-level script that pushes its own trials onto the shared
+       `timeline` array created above. -->
+  <script src="js/demographics.js"></script>
+  <!-- (Add more phase scripts here as needed) -->
+
+  <script>
+    // ==================================================================
+    // SAVE AND CLOSE
+    // ==================================================================
+    // Pavlovia finish (production) or local CSV download (PAVLOVIA_PLUGIN_ACTIVATE=false)
+    if (PAVLOVIA_PLUGIN_ACTIVATE) {
+      timeline.push(pavloviaFinish);
+    } else {
+      timeline.push(localSaveTrial);
+    }
+
+    // ==================================================================
+    // EXECUTE
+    // ==================================================================
+    jsPsych.run(timeline);
+  </script>
+
+</html>

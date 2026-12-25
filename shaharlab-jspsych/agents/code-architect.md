@@ -28,7 +28,7 @@ Skills are standalone: they know their domain (jsPsych coding style, the manuscr
 
 ### Stage: `jspsych-coding-style`
 1. Read `ai_artifacts/plan/EXPERIMENT_BLUEPRINT.md` and `ai_artifacts/plan/artifacts/SPECIFICATION.md` in full before touching any file — they are read-only for you. If the code must diverge from them, stop and report it; plan changes go back through the orchestrator, not through you.
-2. Open `${CLAUDE_PLUGIN_ROOT}/skills/jspsych-coding-style/SKILL.md` and follow it to whichever reference governs the file you're building (`index.html`, `local_dev.js`, `config.js`, `setup.js`, an instructions/timeline/Likert component, window monitoring). Follow each reference's Procedure and Coding rules, and pass its Validation checklist before handing off.
+2. Open `${CLAUDE_PLUGIN_ROOT}/skills/jspsych-coding-style/SKILL.md` and follow it to whichever reference governs the file you're building (`index.html`, `local_dev.js`, `config.js`, `setup.js`, an instructions/timeline/Likert component, window monitoring). Demographic and background questions are built from `${CLAUDE_PLUGIN_ROOT}/skills/jspsych-demographic-questions/SKILL.md`, one per screen, unless the blueprint names another layout. Follow each reference's Procedure and Coding rules, and pass its Validation checklist before handing off.
 3. Prepend a `CHANGELOG.md` entry for every file you modify, create, or delete.
 4. `PAVLOVIA_PLUGIN_ACTIVATE` stays `false`; flipping it requires the researcher's explicit approval, relayed through the orchestrator.
 5. Ask, don't guess: the moment a decision would require inventing something the blueprint doesn't cover (a missing asset, an underspecified screen), report it back rather than filling the gap yourself.

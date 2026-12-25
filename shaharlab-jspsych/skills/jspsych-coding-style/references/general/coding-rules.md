@@ -35,6 +35,10 @@ and `validity_checks/` references, only the rules common to all of them.
   value types stable across the study.
 - Participant-facing text comes from the blueprint, validated materials, or explicit
   researcher instructions — never invented, never silently reworded.
+- Ask demographic and other short factual questions one per screen, built with the
+  `jspsych-demographic-questions` skill (`${CLAUDE_PLUGIN_ROOT}/skills/jspsych-demographic-questions/SKILL.md`).
+  A form with several questions on a page is built when the blueprint records that the
+  researcher asked for one.
 - Comment non-obvious behavior and invariants only; do not narrate straightforward syntax.
 - If a referenced deployment-critical file (Pavlovia bridge, credentials, pinned vendor
   library) is missing or its path looks wrong, stop and report it — via

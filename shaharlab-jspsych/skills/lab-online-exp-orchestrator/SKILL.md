@@ -24,6 +24,7 @@ the contract every other stage builds from.
 |---|---|---|
 | `lab-online-exp-orchestrator` (this skill) | `reference/blueprint-format.md`, `reference/example_blueprint.md`, `reference/example_specification.md` | The interview, the blueprint/spec contract, and dispatch — read by you, in the main thread |
 | `jspsych-coding-style` | `references/general/` (`index-html.md`, `local-dev-js.md`, `config-js.md`, `setup-js.md`, `coding-rules.md`), `references/components/` (`instructions.md`, `timeline-blocks.md`, `likert.md`), `references/validity_checks/` (`window-monitoring.md`), plus `interview.md` | The plain-script architecture: `index.html`, `js/`, `css/`, Pavlovia integration. Read by `code-architect`/`code-reviewer` |
+| `jspsych-demographic-questions` | `example/` (a small runnable experiment), `tests/run.mjs` | Demographic and background questions, one per screen: the default for such questions in every new experiment. Part of the `jspsych-coding-style` stage. Read by `code-architect`/`code-reviewer`, and by you for its Ask before writing |
 | `manuscript-excerpt` | `interview.md` | Writing the publication-ready method paragraph. Read by `code-architect` |
 
 **Subagents** — exactly two, shared across every stage:
@@ -45,7 +46,7 @@ this skill is what tells them what to do and in what order.
    On top of that, map the request to the stages it needs:
    | Request mentions | Add stage |
    |---|---|
-   | writing/iterating experiment code, `index.html`, phase scripts, Likert, window monitoring | `jspsych-coding-style` |
+   | writing/iterating experiment code, `index.html`, phase scripts, demographic or background questions, Likert, window monitoring | `jspsych-coding-style` |
    | method section, write-up, manuscript, publication | `manuscript-excerpt` |
 
    State your reading back to the researcher and wait for confirmation before continuing.
@@ -86,8 +87,11 @@ covered ground.
 6. **Responses** — device (keyboard, mouse, slider, text)? Valid options? Response
    deadline? Feedback to participant?
 7. **Randomization** — fully random or constrained? Condition assignment? Fixed seed?
-8. **Questionnaires** — any scales or self-report measures? Which ones? When in the
-   flow?
+8. **Questionnaires and demographic questions** — any scales or self-report measures?
+   Which ones? When in the flow? Which facts about the participant are needed (age, sex,
+   country, education, diagnoses)? Demographic questions appear one per screen by default;
+   ask the items under Ask before writing in
+   `${CLAUDE_PLUGIN_ROOT}/skills/jspsych-demographic-questions/SKILL.md`.
 9. **Data and exclusions** — key variables to record? Attention checks? Exclusion
    criteria? Target sample size?
 10. **Practical constraints** — session duration? Full-screen, headphones, mobile? What
@@ -184,6 +188,9 @@ Before approving a new or updated blueprint for dispatch:
 [ ] All stimuli described: type, count, source, loading method
 [ ] Randomization/counterbalancing rules are unambiguous
 [ ] Questionnaires listed with item count, format, timing
+[ ] Demographic questions listed with wording, options, age limits and country buttons; one
+    per screen, or another layout the researcher asked for; the researcher knows that a
+    group of questions is saved only when it ends
 [ ] Exclusion criteria and attention checks specified (or explicitly [NEEDS INPUT] and
     the researcher knows it's still open)
 [ ] No open question would block code-architect's implementation
@@ -213,8 +220,9 @@ Do NOT re-ask the researcher for anything listed above as approved — it is loc
 What was built and where: <files, folders touched>
 Stage: <same as above>
 Checklist to use: <plan: the Blueprint review checklist in this SKILL.md ·
-  jspsych-coding-style: the Validation section of each reference used + that skill's
-  SKILL.md Verification section · manuscript-excerpt: the stage's own list in code-reviewer.md>
+  jspsych-coding-style: the Validation section of each reference used, including
+  jspsych-demographic-questions/SKILL.md when the study has such questions + the
+  coding-style SKILL.md Verification section · manuscript-excerpt: the stage's own list in code-reviewer.md>
 Approved interview findings / blueprint excerpt: <same as given to code-architect>
 ```
 

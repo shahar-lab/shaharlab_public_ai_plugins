@@ -1,0 +1,47 @@
+/* Demographic questions, one per screen. Copy this whole section into css/style.css. */
+.question-screen, .question-progress { --question-accent: #2f6db5; --question-accent-dark: #24568f; --question-line: #a9c1de; --question-muted: #5b6470; }
+.question-screen [hidden] { display: none !important; }
+
+/* Thin progress line at the top of the window */
+.question-progress { position: fixed; inset: 0 0 auto; height: 5px; background: #e6eaef; z-index: 9; }
+.question-progress div { height: 100%; width: 0; background: var(--question-accent); transition: width 0.3s; }
+
+/* The screen fills the window and starts at its top, so the question never moves. */
+.question-screen { box-sizing: border-box; width: min(600px, 100vw - 48px); min-height: 100vh; margin: 0 auto; padding: 56px 0 16px; text-align: start; color: #1b1f24; }
+.question-screen ~ input[type="submit"] { display: none; }
+.question-count { margin: 0 0 10px; font-size: 15px; line-height: 1.3; color: var(--question-muted); }
+.question-screen h1 { margin: 0 0 24px; font-size: 28px; line-height: 1.3; font-weight: 400; }
+.question-screen h1:focus { outline: 0; } /* focused by the script for screen readers only */
+.question-enter h1, .question-enter .question-choices, .question-enter .question-field { animation: question-enter 0.25s ease-out; }
+@keyframes question-enter { from { opacity: 0; transform: translateY(16px); } }
+
+/* Options */
+.question-choices { display: flex; flex-direction: column; gap: 8px; width: fit-content; min-width: min(340px, 100%); }
+.question-choice { display: flex; align-items: center; gap: 14px; padding-block: 7px; padding-inline: 10px 18px; font: inherit; font-size: 18px; line-height: 1.4; text-align: start; color: inherit; background: #f2f6fb; border: 1px solid var(--question-line); border-radius: 6px; cursor: pointer; }
+.question-key { flex: none; width: 26px; height: 26px; line-height: 25px; box-sizing: border-box; text-align: center; font-size: 13px; font-weight: 700; color: var(--question-accent); background: white; border: 1px solid var(--question-line); border-radius: 4px; }
+.question-pointer-moved .question-choice:hover { background: #dfeaf7; border-color: var(--question-accent); }
+.question-choice[aria-pressed="true"] { background: #cfe1f6; border-color: var(--question-accent); box-shadow: inset 0 0 0 1px var(--question-accent); }
+.question-choice[aria-pressed="true"] .question-key { color: white; background: var(--question-accent); border-color: var(--question-accent); }
+
+/* Typed answers and the drop-down */
+.question-field { display: block; box-sizing: border-box; font: inherit; color: inherit; background: white; }
+.question-screen input.question-field { width: 340px; margin-bottom: 20px; padding: 4px 2px; font-size: 28px; border: 0; border-bottom: 2px solid var(--question-accent); border-radius: 0; }
+.question-screen input.question-field[inputmode="numeric"] { width: 160px; }
+select.question-field { width: 340px; height: 48px; margin-top: 14px; padding: 0 12px; font-size: 18px; border: 1px solid var(--question-accent); border-radius: 6px; }
+.question-error { min-height: 24px; margin: 8px 0; font-size: 16px; line-height: 24px; color: #b3261e; }
+
+/* OK and Back */
+.question-nav { margin-top: 16px; display: flex; align-items: center; gap: 20px; }
+.question-ok { padding: 10px 28px; font: inherit; font-size: 18px; color: white; background: var(--question-accent); border: 0; border-radius: 6px; cursor: pointer; }
+.question-ok:hover { background: var(--question-accent-dark); }
+.question-back { padding: 8px 4px; font: inherit; font-size: 16px; color: var(--question-muted); background: none; border: 0; cursor: pointer; }
+.question-back:hover { color: #1b1f24; }
+
+/* Keyboard focus */
+.question-choice:focus-visible, .question-ok:focus-visible, .question-back:focus-visible, select.question-field:focus-visible { outline: 3px solid var(--question-accent-dark); outline-offset: 2px; }
+input.question-field:focus { outline: 0; box-shadow: 0 2px 0 var(--question-accent-dark); }
+
+@media (prefers-reduced-motion: reduce) {
+  .question-enter h1, .question-enter .question-choices, .question-enter .question-field { animation: none; }
+  .question-progress div { transition: none; }
+}

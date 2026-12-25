@@ -1,6 +1,6 @@
 ---
 name: jspsych-coding-style
-description: Enforce ShaharLab's plain-script architecture whenever Claude creates, modifies, reviews, or troubleshoots JavaScript for a jsPsych experiment. Use for phase scripts, screens, trials, loops, instruction or consent screens, configuration variables, shared helpers, stimuli, timelines, index.html, setup, local-dev switches, Likert scales, and window monitoring (recording tab/blur/fullscreen exits or reporting on exported session data).
+description: Enforce ShaharLab's plain-script architecture whenever Claude creates, modifies, reviews, or troubleshoots JavaScript for a jsPsych experiment. Use for phase scripts, screens, trials, loops, instruction or consent screens, configuration variables, shared helpers, stimuli, timelines, index.html, setup, local-dev switches, Likert scales, and window monitoring (recording tab/blur/fullscreen exits or reporting on exported session data). Demographic and background questions have their own skill, jspsych-demographic-questions, used together with this one.
 ---
 
 # ShaharLab jsPsych Coding Style
@@ -26,6 +26,8 @@ js/
   config.js           Experiment-wide settings and validated content (CONFIG, item
                       pools, attention checks, completion code). Loads first in js/.
   helpers.js          Only helpers genuinely reused across phases.
+  question_screens.js Demographic questions, one per screen. Copied unchanged from the
+                      jspsych-demographic-questions skill when the study has such questions.
   setup.js            Environment/session setup: initJsPsych options, per-run IDs,
                       Pavlovia init/finish nodes, local CSV-save fallback.
   <phase>.js          One file per phase (e.g. instructions.js, likert.js,
@@ -40,9 +42,9 @@ ai_artifacts/plan/    The experiment blueprint — the authoritative design sour
 ```
 
 Load order in `index.html`: jsPsych core + CSS → plugins → jQuery → Pavlovia bridge →
-global CSS override → `local_dev.js` → `js/config.js` → `js/helpers.js` → `js/setup.js` →
-inline ENVIRONMENT SETUP → phase scripts in flow order → inline SAVE AND CLOSE →
-`jsPsych.run()`.
+global CSS override → `local_dev.js` → `js/config.js` → `js/helpers.js` →
+`js/question_screens.js` (when used) → `js/setup.js` → inline ENVIRONMENT SETUP →
+phase scripts in flow order → inline SAVE AND CLOSE → `jsPsych.run()`.
 
 ## References — read before writing
 
@@ -58,6 +60,7 @@ following, read its reference first and follow its coding rules exactly:**
 | `js/setup.js` — session identifiers, data stamping, Pavlovia init/finish nodes, local CSV fallback | [references/general/setup-js.md](references/general/setup-js.md) |
 | Instruction, consent, or multi-page informational screens | [references/components/instructions.md](references/components/instructions.md) |
 | Phase scripts, trial procedures, repeating timeline blocks | [references/components/timeline-blocks.md](references/components/timeline-blocks.md) |
+| Demographic, background and health-history questions (age, sex, country, education, diagnoses) — one per screen by default | the `jspsych-demographic-questions` skill: [SKILL.md](../jspsych-demographic-questions/SKILL.md) |
 | Page-by-page Likert scale component | [references/components/likert.md](references/components/likert.md) |
 | Window monitoring — recording tab/blur/fullscreen exits, or reporting on exported session data | [references/validity_checks/window-monitoring.md](references/validity_checks/window-monitoring.md) |
 

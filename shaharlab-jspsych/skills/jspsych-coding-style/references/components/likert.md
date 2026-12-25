@@ -7,7 +7,9 @@ text in large font and a row of aligned response buttons below it. Buttons start
 disabled (grayed out) until a configured deadline, then become active with a visible
 color, a hover state, and a press state. After a response the item disappears and a blank
 inter-trial interval (ITI) plays before the next item. Apply this reference when
-creating or modifying any page-by-page Likert phase.
+creating or modifying any page-by-page Likert phase. Short factual questions about the
+participant, such as age or country, use the `jspsych-demographic-questions` skill
+(`${CLAUDE_PLUGIN_ROOT}/skills/jspsych-demographic-questions/SKILL.md`).
 
 ## Procedure
 

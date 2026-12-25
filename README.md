@@ -12,7 +12,7 @@ Claude Code plugins for behavioral research, from the
 | Plugin | What it does |
 |---|---|
 | **[Behavioral Data Analysis](shaharlab-behavioral-data-analysis/)**<br>`shaharlab-behavioral-data-analysis` | Behavioral data analysis in R: preprocessing, Bayesian regression with brms, computational models, parameter recovery, figures and descriptives. You make every scientific decision; nothing is built before you approve it. |
-| **[Online Experiments Builder](shaharlab-jspsych/)**<br>`shaharlab-jspsych` | Online experiments in jsPsych: an interview, a blueprint you approve, code that is built and reviewed for Pavlovia and Prolific, and a draft of the method paragraph. |
+| **[Online Experiments Builder](shaharlab-jspsych/)**<br>`shaharlab-jspsych` | Online experiments in jsPsych: an interview, a blueprint you approve, code that is built and reviewed for Pavlovia and Prolific, demographic questions shown one per screen, and a draft of the method paragraph. |
 
 ## Install
 

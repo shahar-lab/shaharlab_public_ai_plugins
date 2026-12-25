@@ -9,7 +9,8 @@ the approved blueprint/specification before dispatching `code-architect`.
 
 - **Scope** — which file(s) is this touching: a new phase script, an edit to an
   existing one, `index.html` itself, `local_dev.js`, `config.js`, `setup.js`, or a
-  specific component (instructions, timeline block, Likert scale, window monitoring)?
+  specific component (instructions, timeline block, demographic questions, Likert scale,
+  window monitoring)?
   If the blueprint already names the phase, confirm rather than re-ask.
 - **New vs. existing project** — is this the first `index.html`/`js/` generation for
   this experiment, or an update to a running codebase? (Determines whether the full
@@ -22,6 +23,11 @@ the approved blueprint/specification before dispatching `code-architect`.
   `references/general/local-dev-js.md`).
 - **Local-dev overrides** — does this change need a `CONFIG_LOCAL_DEV` shortcut (item-pool
   truncation, block shortening) for testing? If so, what's the "off" default?
+
+- **Demographic questions** — does the experiment ask participants about themselves (age,
+  country, education, diagnoses)? Then ask every item under Ask before writing in
+  `${CLAUDE_PLUGIN_ROOT}/skills/jspsych-demographic-questions/SKILL.md`.
+  They appear one per screen unless the researcher asks for another layout.
 
 ## Non-blocking (nice to confirm, don't stall on)
 

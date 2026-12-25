@@ -29,6 +29,8 @@ A block of screens the participant repeats (a trial loop) gets a double-outline 
 ╚═════════════════════════════╝
 ```
 
+A group of demographic questions gets one single-outline box, because each question appears once. Name its questions inside the box, and write `one question per screen · N questions` to its right.
+
 - Connect boxes with a centered `↓`.
 - Inside a box: what the participant sees. To the right of a box: order, timing, loop count.
 
@@ -40,7 +42,7 @@ Three consecutive tables. The first column header names each table, so the table
 
 **Trial setting · Value · What it does** — the event sequence inside one trial: each event (fixation, stimulus onset, response lock, response window, feedback, inter-trial interval) with its duration or trigger. If trial types differ, give each type its own table.
 
-**Additional setting · Value · What it does** — every remaining tunable: on-screen labels, condition names, feature toggles.
+**Additional setting · Value · What it does** — every remaining tunable: on-screen labels, condition names, feature toggles. With demographic questions, include the accepted ages and the countries that get a button.
 
 The **Value** column holds:
 - a number with units (`3000 ms`, `55`) — the usual case
@@ -83,6 +85,8 @@ Two elements, in this order — nothing else in this section:
    - **Variable** — the column name, exactly as it appears in the data table header.
    - **Levels** — the labels a categorical variable can take (`left` / `right`, `ok` / `left`), or the range/type for a numeric or free-form variable (`0–10000`, `integer, ms since trial onset`, `free text`).
    - **Description** — one short sentence on what the column records.
+
+With demographic questions, the example table shows the group's single row and the guide has one line per question column. The guide's line for `rt` says that on this row it is the time for the whole group, and the line for `phase` says that the row is saved when the group ends, so a participant who quits in the middle leaves no answers from it.
 
 ### 5. Project Folder Structure
 
@@ -139,6 +143,7 @@ Cover, in whatever order fits the experiment:
 - Stimuli: source, count, categories, naming, loading method
 - Randomization and counterbalancing rules, including constraints
 - Questionnaires and scales: name, item count, response format, scoring
+- Demographic questions: the exact wording, the options with their saved values, the data column of each, and how they are grouped
 - Data variables: complete column list with names, types, and which phases fill them
 - Exclusion criteria, attention checks, and data-quality rules
 - Sample size and recruitment notes

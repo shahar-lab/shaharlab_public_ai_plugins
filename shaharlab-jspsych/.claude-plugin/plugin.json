@@ -1,8 +1,8 @@
 {
   "name": "shaharlab-jspsych",
   "displayName": "Shahar-Lab Online Experiments Builder",
-  "description": "Beta. Builds online experiments in jsPsych: interviews you, writes an experiment blueprint for your approval, builds and reviews the code (including Likert scales and window monitoring) for Pavlovia and Prolific, and drafts the manuscript's method paragraph.",
-  "version": "0.0.1",
+  "description": "Beta. Builds online experiments in jsPsych: interviews you, writes an experiment blueprint for your approval, builds and reviews the code (including demographic questions shown one per screen, Likert scales and window monitoring) for Pavlovia and Prolific, and drafts the manuscript's method paragraph.",
+  "version": "0.0.2",
   "author": {
     "name": "Shahar-Lab, Tel Aviv University"
   },
