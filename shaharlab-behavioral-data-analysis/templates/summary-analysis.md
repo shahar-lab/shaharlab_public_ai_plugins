@@ -19,7 +19,7 @@ What this analysis is testing, in one or two sentences.
 - **Family:**
 - **Priors:**
 - **Sampling:** chains / iterations / warmup
-- **Figures:**
+- **Pages of the report:**
 
 ## 4. Findings
 

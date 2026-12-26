@@ -45,13 +45,13 @@ REGRESSION, in analysis/stay_reward/ (new)
 
 2. CHECK THE FIT
    Did chains agree?     summarise_draws(draws, ess_bulk, ess_tail, rhat)
-   YOU GET               a convergence report
+   YOU GET               report page 1, Diagnostics
 
 3. PLOT, 3 panels in one row
    A                     posterior of the reward effect, line at zero
    B                     probability of staying, after reward and no reward
    C                     each participant's effect, sorted by size
-   YOU GET               one figure, PDF and PNG
+   YOU GET               report page 2, Reward effect
 ```
 
 ### Which details go on the card
@@ -78,7 +78,7 @@ researcher concludes from it?** Yes puts it on the card. No leaves it to the cod
   included: ask for it before the card, or report the number without a limit.
 - **Left to the code:** names of scripts and objects, packages, colours, figure sizes, saving and
   loading, how a step is carried out, and what a lab report or diagnostic always contains. `YOU GET`
-  names the report, and that is enough.
+  names the report, or the page of the Output Report, and that is enough.
 - **Keep a step to about six lines and a job to about four steps.** When a card grows past that, put
   each line through the test again and merge the steps that hold one line.
 
@@ -118,16 +118,18 @@ FILES
 - analysis/stay_reward/main.R — the pipeline, run this
 - analysis/stay_reward/code/01_prepare_data.R — reads processed data, builds the stay column
 - analysis/stay_reward/code/02_fit_model.R — fits the model, saves artifacts/fit.rds
-- analysis/stay_reward/code/03_check_diagnostics.R — writes output/03_diagnostic.pdf
-- analysis/stay_reward/code/04_plot_posterior.R — writes output/04_posterior_effect.{pdf,png}
+- analysis/stay_reward/code/03_check_diagnostics.R — the Diagnostics page
+- analysis/stay_reward/code/04_plot_posterior.R — the Reward effect page
+- analysis/stay_reward/code/05_build_report.R — writes output/stay_reward.html
 - analysis/stay_reward/summary.md — the approved specification
 
 RUN      analysis/stay_reward/main.R. The code is written but has not been run.
 
 CHECK
-- output/03_diagnostic.pdf — rhat near 1 and no divergent transitions, before
+Open output/stay_reward.html
+- Diagnostics, first — rhat, ESS and the number of divergent transitions, before
   reading the posterior as a result
-- output/04_posterior_effect.pdf — the effect against zero
+- Reward effect — the effect against zero
 
 TAGS
 - ASSUMED[no panel order given]: posterior panels are in formula order, in 04_plot_posterior.R

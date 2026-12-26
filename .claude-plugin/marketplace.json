@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Public beta of Shahar-Lab's (Tel Aviv University) Claude Code plugins: behavioral data analysis in R and online experiments in jsPsych.",
-    "version": "0.0.2"
+    "version": "0.0.3"
   },
   "plugins": [
     {

@@ -43,14 +43,20 @@ Every job writes into exactly one.
 [job-folder]/
 ├── code/        numbered scripts, one step each, 50–80 lines
 ├── artifacts/   machine-readable intermediates — you never open these
-├── output/      figures, tables, reports — you do open these
+├── output/      the report and its figures — you do open these
 ├── main.R       setup, paths, then one source() per step
 └── summary.md   what was decided; findings once you have run it
 ```
 
-A `code/` script's two-digit prefix is its position in `main.R`, and every `output/` file it
-writes carries the same prefix. `preprocessing/output/` is the only one with subfolders:
-`reports-collected/`, `reports-raw/`, `reports-processed/`.
+A `code/` script's two-digit prefix is its position in `main.R`, and every figure and preprocessing
+report it writes carries the same prefix.
+
+In `analysis/` and `simulation/`, `output/` holds the **Output Report**: one HTML file named after the
+job-folder. Open it in a browser. The menu on the left lists the pages, and each page has a Figures
+tab and a Tables tab. The file works on its own, so you can send it to someone. Each figure is also
+in `output/figures/`, as PDF and PNG.
+
+`preprocessing/output/` holds `reports-collected/`, `reports-raw/` and `reports-processed/`.
 
 ## How many job-folders?
 

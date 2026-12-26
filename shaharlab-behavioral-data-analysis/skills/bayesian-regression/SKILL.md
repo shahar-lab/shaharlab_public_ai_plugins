@@ -10,17 +10,17 @@ description: Writes Shahar-Lab Bayesian regression jobs in R with brms — appro
 change to a reserved value is confirmed in a line first, and a new job-folder goes through `malka`.
 
 A regression job fits one model in one `analysis/` job-folder and leaves the posterior to be
-read by the researcher. It has three parts, in three scripts:
+read by the researcher. It starts with three scripts:
 
 | Script | Produces |
 |---|---|
 | `01_prepare_data.R` | the modelling frame, saved to `artifacts/` |
 | `02_fit_model.R` | the `brm()` fit, saved to `artifacts/` — `references/priors-and-sampling.md` |
-| `03_check_diagnostics.R` | the diagnostic PDF — `references/diagnostics.md` |
+| `03_check_diagnostics.R` | the first page of the Output Report, Diagnostics — `references/diagnostics.md` |
 
-A posterior figure is a fourth script, built with the **figures** skill. Where the researcher
-asked for posterior predictive checks, they are a script of their own — `pp_check()` on the
-saved fit, written to `output/` with its own prefix.
+The effects are the next page, a posterior figure built with the **figures** skill. Where the
+researcher asked for posterior predictive checks, `pp_check()` on the saved fit is a page of its
+own. The `jobfolder-output-report` skill says how a page is written and how the report is built.
 
 ## The rules
 

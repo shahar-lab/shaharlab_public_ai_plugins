@@ -79,6 +79,7 @@ words; load the rest yourself rather than assuming they did.
 | a model definition under `models/` | `computational-models` |
 | recovery, model simulation, model comparison | `simulation-studies` |
 | a new project, a new job-folder, or a clone | `project-setup` |
+| a job-folder under `analysis/` or `simulation/` | `jobfolder-output-report` |
 | the researcher asking to be walked through code | `code-walkthrough` |
 
 **Each one ends with an `Ask before writing` section. Those questions are the interview.**

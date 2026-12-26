@@ -55,13 +55,13 @@ in `preprocessing/`. This job reads scores that already exist.
 
 ## What the job produces
 
-| Output | Goes to | Holds |
+The tables and figures are pages of the Output Report, written as the `jobfolder-output-report`
+skill says. Start from these two, and add a page for whatever else the job describes.
+
+| Page | Figures tab | Tables tab |
 |---|---|---|
-| participant table | `output/` | one row per group, or one row for a single sample |
-| demographics table | `output/` | one row per demographic variable |
-| measure table | `output/` | one row per questionnaire score or behavioural measure |
-| distribution figures | `output/` | one per measure worth showing as a distribution |
-| per-participant frame | `artifacts/` | one row per participant |
+| Participants | one panel per demographic variable | participant table, demographics table |
+| Measures | one panel per measure worth showing as a distribution | measure table |
 
 ### Participant table
 
@@ -82,7 +82,7 @@ Drop the `group_by()` for a single-sample study. With two grouping variables tha
 group by both, so an unbalanced cell is visible rather than averaged away.
 
 This is the **analysed** sample. The count before exclusions and the cascade between them
-belong to preprocessing's exclusion report — name that file in the caption rather than
+belong to preprocessing's exclusion report — name that file in the heading of the table rather than
 recomputing its numbers, so one exclusion count exists in the project.
 
 ### Demographics table
@@ -141,12 +141,11 @@ is visible in the table the reader is already looking at.
 
 A mean and an SD hide bimodality, a floor effect and a ceiling effect alike. Plot the
 distribution of any measure the analysis rests on. Use the **figures** skill — a dot histogram
-is usually right for a sample of a few hundred. One script per figure, each reading
+is usually right for a sample of a few hundred. One script per page, each reading
 `per_participant.rds` back from `artifacts/`.
 
 ## Rules for the code
 
-- Render every table with `kable(x, format = "pipe")`.
 - Build every table from the participant frame, so each number recomputes when the data change.
 - Report what the data hold and leave interpretation out. "The groups differ on age" is a
   claim that needs a model, so it belongs in a job that fits one.

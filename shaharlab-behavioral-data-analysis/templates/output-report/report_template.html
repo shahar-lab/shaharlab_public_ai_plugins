@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{job}}</title>
+<style>
+:root { color-scheme: light; --bar: {{bar_colour}}; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 system-ui, "Segoe UI", sans-serif; color: #22262b; background: #fff; }
+header { position: sticky; top: 0; z-index: 1; height: 52px; padding: 0 22px; display: flex; align-items: center; background: var(--bar); color: #fff; font-size: 17px; font-weight: 600; }
+.layout { display: flex; }
+nav { position: sticky; top: 52px; flex: none; width: 190px; height: calc(100vh - 52px); padding: 24px 12px; border-right: 1px solid #dfe3e8; overflow-y: auto; }
+nav a { display: block; padding: 7px 10px; border-radius: 6px; color: inherit; text-decoration: none; }
+nav a:hover { background: #f3f5f7; }
+nav a[aria-current] { background: #e9ebee; font-weight: 600; }
+main { flex: 1; min-width: 0; max-width: 1400px; padding: 14px 32px 60px; }
+.tabs { display: flex; gap: 6px; margin-bottom: 18px; border-bottom: 1px solid #dfe3e8; }
+.tabs button { padding: 8px 14px; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; background: none; font: inherit; color: #5d6670; cursor: pointer; }
+.tabs button:hover:enabled { color: #22262b; }
+.tabs button[aria-selected="true"] { color: var(--bar); font-weight: 600; border-color: var(--bar); }
+.tabs button:disabled { color: #b4bac1; cursor: not-allowed; }
+.figures, .tables { display: none; }
+main[data-tab="figures"] .figures, main[data-tab="tables"] .tables { display: block; }
+section { display: none; scroll-margin-top: 200px; }
+section.open { display: block; }
+h1 { font-size: 23px; margin: 0; }
+h2 { font-size: 16px; margin: 22px 0 6px; }
+.sentence { margin: 4px 0 14px; font-size: 16px; }
+.caption { color: #5d6670; font-size: 14px; max-width: 100ch; }
+img { display: block; width: 100%; height: auto; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 13.5px; }
+th, td { padding: 5px 12px 5px 0; text-align: left; vertical-align: top; border-bottom: 1px solid #dfe3e8; }
+@media (max-width: 760px) { .layout { display: block; } nav { position: static; width: auto; height: auto; border: 0; } main { padding: 12px; } }
+@media print { nav { display: none; } .tabs { display: none; } section, main .figures, main .tables { display: block; } section { break-after: page; } header { position: static; } }
+</style>
+</head>
+<body>
+<header>{{job}}</header>
+<div class="layout">
+<nav>
+{{menu}}
+</nav>
+<main data-tab="figures">
+<div class="tabs" role="tablist"><button role="tab" data-tab="figures">Figures</button><button role="tab" data-tab="tables">Tables</button></div>
+{{pages}}
+</main>
+</div>
+<script>
+// One page at a time, chosen by the address (#page). The chosen tab stays when the page changes.
+const main = document.querySelector("main"), tabs = [...document.querySelectorAll(".tabs button")];
+let wanted = "figures";
+function show() {
+  const pages = [...document.querySelectorAll("section")];
+  const open = pages.find(p => "#" + p.id === location.hash) || pages[0];
+  pages.forEach(p => p.classList.toggle("open", p === open));
+  document.querySelectorAll("nav a").forEach(a => a.toggleAttribute("aria-current", a.hash === "#" + open.id));
+  const has = tab => open.querySelector("." + tab).children.length > 0;
+  main.dataset.tab = has(wanted) ? wanted : wanted === "figures" ? "tables" : "figures";
+  tabs.forEach(t => {
+    t.disabled = !has(t.dataset.tab);
+    t.title = t.disabled ? "This page has no " + t.dataset.tab : "";
+    t.setAttribute("aria-selected", t.dataset.tab === main.dataset.tab);
+  });
+  scrollTo(0, 0);
+}
+tabs.forEach(t => t.addEventListener("click", () => { wanted = t.dataset.tab; show(); }));
+addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>

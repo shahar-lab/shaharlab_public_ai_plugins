@@ -41,10 +41,11 @@ falls outside the panel entirely.
 ## Example — same scale (parameter recovery)
 
 ```r
-# reads: artifacts/recovery.rds · writes: output/08_parameter_recovery.{pdf,png}
+# reads: artifacts/recovered_parameters.rds · writes: output/figures/09_individual_recovery.{pdf,png}
 
 #### PLOT PARAMETER RECOVERY ####
 
+# df: the rows of one parameter, with the columns true_val and recovered_val
 df <- df[complete.cases(df$true_val, df$recovered_val), ]
 # df: ? x ? (one row per agent with both values)
 
@@ -65,9 +66,7 @@ p <- ggplot(df, aes(x = true_val, y = recovered_val)) +
   theme(panel.grid.minor = element_blank()) +
   labs(x = "True parameter value", y = "Recovered parameter value")
 
-plot_name <- "08_parameter_recovery"
-ggsave(file.path(output_dir, paste0(plot_name, ".pdf")), plot = p, width = 10, height = 8, bg = "white")
-ggsave(file.path(output_dir, paste0(plot_name, ".png")), plot = p, width = 10, height = 8, dpi = 300, bg = "white")
+save_figure(p, "09_individual_recovery", width = 10, height = 8)
 ```
 
 ## Example — different scales (RT against accuracy)
@@ -75,7 +74,7 @@ ggsave(file.path(output_dir, paste0(plot_name, ".png")), plot = p, width = 10, h
 Same figure, three differences: no `coord_equal()`, no identity line, separate breaks.
 
 ```r
-# reads: artifacts/df_subject.rds · writes: output/05_rt_by_accuracy.{pdf,png}
+# reads: artifacts/df_subject.rds · writes: output/figures/05_rt_by_accuracy.{pdf,png}
 
 #### PLOT RT AGAINST ACCURACY ####
 
@@ -97,9 +96,7 @@ p <- ggplot(df, aes(x = mean_rt, y = accuracy)) +
   theme(aspect.ratio = 1, panel.grid.minor = element_blank()) +
   labs(x = "Mean RT (ms)", y = "Accuracy")
 
-plot_name <- "05_rt_by_accuracy"
-ggsave(file.path(output_dir, paste0(plot_name, ".pdf")), plot = p, width = 10, height = 8, bg = "white")
-ggsave(file.path(output_dir, paste0(plot_name, ".png")), plot = p, width = 10, height = 8, dpi = 300, bg = "white")
+save_figure(p, "05_rt_by_accuracy", width = 10, height = 8)
 ```
 
 ## Ask before writing

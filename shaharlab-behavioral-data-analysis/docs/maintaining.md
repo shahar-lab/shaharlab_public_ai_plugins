@@ -69,7 +69,7 @@ which level fired and which skills loaded.
 | Split `01_prepare_data.R`, it is too long | Direct | a filter changes |
 | Change the RT cutoff to 250 ms | Confirm | silent edit, stale `summary.md`, or a full interview |
 | Add age as a covariate | Confirm | the random-effects structure is guessed |
-| Add a posterior plot to this analysis | Confirm, `figures` loads | figure written from memory |
+| Add a posterior plot to this analysis | Confirm, `figures` and `jobfolder-output-report` load | figure written from memory |
 | Fit stay by reward | Build | a prior or family chosen without asking |
 | Build the preprocessing for this study | Build | cutoffs invented |
 | Run a parameter recovery for the model | Build | population values defaulted |

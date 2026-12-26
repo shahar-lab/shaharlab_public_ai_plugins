@@ -12,7 +12,7 @@ sampler, not the model. This table prints first.
 
 ## 2 · Correlation between true and recovered, per parameter
 
-Posterior mean per agent against that agent's true value, as a Pearson *r* per parameter.
+Posterior median per agent against that agent's true value, as a Pearson *r* per parameter.
 This is the headline number and it goes on the recovery scatter as an annotation.
 
 ```r
@@ -21,7 +21,7 @@ recovered <- draws_sbj |>
                names_to = "var_name", values_to = "value") |>
   mutate(subject = as.numeric(str_extract(var_name, "\\d+"))) |>
   group_by(var_name, subject) |>
-  summarise(mean_val = mean(value), posterior_sd = sd(value), .groups = "drop")
+  summarise(recovered_val = median(value), posterior_sd = sd(value), .groups = "drop")
 # recovered: (2 * n_subjects) x 4 (2 parameters x n_subjects agents)
 ```
 
@@ -66,4 +66,5 @@ concludes.
 
 - What counts as acceptable recovery here — a minimum *r*, a bias bound, a precision bound?
 - What `rhat` ceiling, and are divergent transitions disqualifying?
-- Which summary of the posterior is "the recovered value" — median (default) or mean?
+- Which summary of the posterior is "the recovered value" — median (default) or mean? It serves
+  the scatter and checks 2, 3, 4 and 6.

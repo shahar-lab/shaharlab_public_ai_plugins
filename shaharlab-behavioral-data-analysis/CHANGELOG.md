@@ -2,6 +2,27 @@
 
 ## [Unreleased]
 
+## [0.0.3] — 2026-12-26
+
+Projects should run a refresh ("refresh the Shahar-Lab rules") to receive the new `output/` rule.
+
+- Every `analysis/` and `simulation/` job-folder now writes one self-contained HTML file, the
+  **Output Report**, with a page per topic and a Figures and a Tables tab on each. Figures are also
+  saved in `output/figures/`. It replaces the loose files in `output/`. New skill
+  `jobfolder-output-report` and `templates/output-report/`.
+- `main-analysis.R`, `main-simulation.R`: every path is built from one `job_name`, and `bar_colour`
+  tells the reports of a project apart. `gridExtra`, `officer` and `flextable` are no longer loaded.
+- `bayesian-regression`: the diagnostics are the first page of the report instead of a PDF, and now
+  count divergent transitions.
+- `simulation-studies`: a recovery study writes four pages instead of a Word file and a multi-page
+  PDF. The Word file is available on request.
+- `figures`: figures are saved with `save_figure()` in `analysis/` and `simulation/`.
+- An older job-folder is converted when the researcher asks for a new figure in it.
+- `simulation-studies`: the result of a model comparison is a LOO table. The recovered value is the
+  posterior median in the numbers as well as in the scatter; the numbers used the mean before.
+
+Not run yet: the LOO page of a model comparison, and the conversion of an older job-folder.
+
 ## [0.0.2] — 2026-12-25
 
 Projects should run a refresh ("refresh the Shahar-Lab rules") to receive the new folder rules.

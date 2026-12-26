@@ -1,49 +1,29 @@
 # The recovery report
 
-Two deliverables in `output/`, each carrying its writing script's two-digit prefix: a Word
-`.docx` and a multi-page vector PDF. Both are built from the saved artifacts, with ggplot2 /
-tidybayes / ggdist. Wrappers such as `bayesplot::mcmc_recover_*`, `plot(fit)` or `pp_check()`
-are optional extras, never the deliverable.
+The pages of a recovery study's Output Report. Each is built from the saved artifacts, with
+ggplot2 / tidybayes / ggdist, and written as the `jobfolder-output-report` skill says. Wrappers such
+as `bayesplot::mcmc_recover_*`, `plot(fit)` or `pp_check()` are optional extras, never the
+deliverable. The checks named here are the six in `reading-recovery.md`.
 
-## The three figures
-
-| Figure | Is | Built with |
+| Page | Figures tab | Tables tab |
 |---|---|---|
-| 1 | faceted posterior density of each population **location** (`mu_*`), with median, credible interval, mathematical strip labels (`mu[alpha]` via `label_parsed`), and a vertical dotted blue line at the true value | the figures skill's posterior reference |
-| 2 | the same for each population **scale** (`sigma_*`) | same |
-| 3 | faceted scatter of true vs recovered (posterior median unless the specification says otherwise), with an OLS line and Pearson *r* on each panel | the figures skill's scatter reference, same-scale case |
+| Design | the environment, and the true parameters of the agents | `n_subjects`, `n_trials`, `n_sessions`; each parameter's generating distribution and transform |
+| Diagnostics | trank and pairs plots of the population parameters | check 1. Its worst values also go in the sentence |
+| Population recovery | one panel per population **location** (`mu_*`) and **scale** (`sigma_*`): posterior density with median and credible interval, mathematical strip labels (`mu[alpha]` via `label_parsed`), and a vertical dotted blue line at the true value — the figures skill's posterior reference | check 5 |
+| Individual recovery | one panel per parameter: true vs recovered (posterior median unless the specification says otherwise), with an OLS line and Pearson *r* — the figures skill's scatter reference, same-scale case | checks 2, 3, 4 and 6 |
 
-For Figures 1–2, start from long draws plus a `true_value` column:
+For the population page, start from long draws plus a `true_value` column:
 
 ```r
 geom_vline(aes(xintercept = true_value), linetype = "dotted",
            colour = "blue", linewidth = 0.8)
 ```
 
-Keep each figure's own PDF + PNG pair as well, per the figures skill.
+## A Word document, on request
 
-## The multi-page PDF
-
-Figures 1–3 compiled into one vector PDF, one figure per page:
-
-```r
-pdf(file.path(output_dir, "11_recovery_figures.pdf"), width = 10, height = 8, onefile = TRUE)
-print(fig1); print(fig2); print(fig3)
-dev.off()
-```
-
-## The Word document
-
-Written with `officer` (and `flextable` for a table). It is the narrative:
-
-- sample size — `n_subjects`, `n_trials`, `n_sessions`
-- the generative prior distributions as named in `main.R`
-- any logistic transform onto the unit interval
-- quantitative recovery: posterior median vs true and interval coverage at the population
-  level; Pearson *r*, bias and precision at the agent level
-- Figures 1–3 embedded, each followed by an APA caption — `Figure N.` in italics, then what
-  is plotted, what the blue dotted line marks, and for Figure 3 that the line is the OLS fit
-  and *r* is Pearson's.
+Where the researcher asks for one, write it to `output/` with `officer`, and `flextable` for a
+table. It holds the design, the transforms, the quantitative recovery and the figures, each followed
+by an APA caption — `Figure N.` in italics, then what is plotted and what each line marks.
 
 ## Manuscript style
 

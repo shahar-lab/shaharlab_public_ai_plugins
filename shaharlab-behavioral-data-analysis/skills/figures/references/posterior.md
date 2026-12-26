@@ -54,7 +54,7 @@ possible space the posterior occupies.
 ## Example — one effect posterior
 
 ```r
-# reads: artifacts/draws_effect.rds · writes: output/04_posterior_effect.{pdf,png}
+# reads: artifacts/draws_effect.rds · writes: output/figures/04_posterior_effect.{pdf,png}
 
 #### PLOT POSTERIOR EFFECT ####
 
@@ -81,9 +81,7 @@ p <- ggplot(df, aes(x = theta, y = 0)) +
   labs(x = "Effect size") +
   coord_cartesian(xlim = c(-max_abs, max_abs), ylim = c(0, 1.3), clip = "off")
 
-plot_name <- "04_posterior_effect"
-ggsave(file.path(output_dir, paste0(plot_name, ".pdf")), plot = p, width = 10, height = 4, bg = "white")
-ggsave(file.path(output_dir, paste0(plot_name, ".png")), plot = p, width = 10, height = 4, dpi = 300, bg = "white")
+save_figure(p, "04_posterior_effect", width = 10, height = 4)
 ```
 
 ## Example — several posteriors on one axis

@@ -12,7 +12,7 @@ What this job-folder reports, in one line.
 * Demographic variables:
 * Measures or questionnaire scores:
 * Grouping variable(s):
-* Figures:
+* Pages of the report:
 
 ## 3. Artifacts
 

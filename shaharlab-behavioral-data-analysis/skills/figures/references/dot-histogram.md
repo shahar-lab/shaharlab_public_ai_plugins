@@ -47,7 +47,7 @@ per-participant summary measures, drawn true parameters in a recovery study.
 ## Example — one continuous variable on a 1–7 scale
 
 ```r
-# reads: artifacts/per_participant.rds · writes: output/03_anxiety_distribution.{pdf,png}
+# reads: artifacts/per_participant.rds · writes: output/figures/03_anxiety_distribution.{pdf,png}
 
 #### PLOT ANXIETY SCORE DISTRIBUTION ####
 
@@ -82,9 +82,7 @@ p <- ggplot(df, aes(x = anxiety)) +
   ) +
   labs(x = "Anxiety score")
 
-plot_name <- "03_anxiety_distribution"
-ggsave(file.path(output_dir, paste0(plot_name, ".pdf")), plot = p, width = 10, height = 8, bg = "white")
-ggsave(file.path(output_dir, paste0(plot_name, ".png")), plot = p, width = 10, height = 8, dpi = 300, bg = "white")
+save_figure(p, "03_anxiety_distribution", width = 10, height = 8)
 ```
 
 ## Ask before writing

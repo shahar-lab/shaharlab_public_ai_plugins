@@ -1,6 +1,6 @@
 # Shahar-Lab Behavioral Data Analysis
 
-> **Beta, version 0.0.1.** An early release for people who want to try it and tell us what
+> **Beta, version 0.0.3.** An early release for people who want to try it and tell us what
 > breaks. Skills, names and rules may change between versions. Check every analysis yourself.
 > [Report a problem](https://github.com/shahar-lab/shaharlab_public_ai_plugins/issues).
 
@@ -22,8 +22,9 @@ Once per machine, in any Claude Code session:
 Update later with `/plugin marketplace update shaharlab-public`.
 
 You also need R, with `tidyverse`, `here`, `knitr`, `patchwork` and `ggdist` (3.3.0 or later).
-Regression adds `brms`, `cmdstanr`, `posterior`, `bayesplot` and `gridExtra`; recovery studies
-add `cmdstanr`, `posterior`, `tidybayes`, `officer` and `flextable`.
+Regression adds `brms`, `cmdstanr`, `posterior` and `bayesplot`; recovery studies add `cmdstanr`,
+`posterior`, `bayesplot` and `tidybayes`, model comparisons add `loo`, and a Word report on request
+adds `officer` and `flextable`.
 
 ## Quick start
 
@@ -59,6 +60,7 @@ analysis.
 | `bayesian-regression` | fit a brms model and check its convergence |
 | `figures` | make any plot — scatter, posterior, dot histogram |
 | `descriptives` | report who took part and what they looked like |
+| `jobfolder-output-report` | get the results of an analysis or a simulation as one HTML report |
 | `computational-models` | write or change a model definition under `models/`, with a one-page walkthrough for students |
 | `simulation-studies` | run a parameter recovery, model simulation or model comparison |
 | `code-walkthrough` | have R code explained one statement at a time |

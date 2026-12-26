@@ -45,17 +45,20 @@ A posterior plot removes gridlines entirely.
 | dot histogram, grouped | yes — palette, with alpha and slight jitter for overlap |
 | multi-panel composite | inherited from the panels |
 
-**Export.** Every figure saves as **both PDF and PNG**, to `output_dir`, same basename.
-Defaults: 10 × 8 inches, 300 dpi on the PNG, white background. The basename carries the
-two-digit prefix of the script that writes it.
+**Export.** Every figure saves as **both PDF and PNG**, same basename, 300 dpi on the PNG, white
+background. The default size is 10 × 8 inches. The basename carries the two-digit prefix of the
+script that writes it.
+
+In `analysis/` and `simulation/`, `save_figure()` does this and the figure goes on a page of the
+Output Report: load the `jobfolder-output-report` skill, which also covers an older job-folder that
+has no report yet. The examples in `references/` end at `save_figure()`; add the page's
+`save_page()` call after it.
 
 ```r
-plot_name <- "04_posterior_effect"
-ggsave(file.path(output_dir, paste0(plot_name, ".pdf")), plot = p,
-       width = 10, height = 8, bg = "white")
-ggsave(file.path(output_dir, paste0(plot_name, ".png")), plot = p,
-       width = 10, height = 8, dpi = 300, bg = "white")
+save_figure(p, "04_posterior_effect", width = 10, height = 8)
 ```
+
+In `preprocessing/`, call `ggsave()` once for each format and save to `output_dir`. In `takeaways/`, save where the researcher asked.
 
 Change width or height only when the researcher asks, or when a geometry states its own
 canvas — a posterior plot is 10 × 4, because height there carries no information, and a
@@ -77,7 +80,7 @@ A plain `facet_wrap()` figure needs no tags unless it is combined with other plo
 
 **Labels.** `labs(x = ..., y = ...)`. Add a title, subtitle or caption only on request.
 
-**Preconditions.** `main.R` defines `output_dir` and loads `ggplot2` and whatever the
+**Preconditions.** `main.R` loads `ggplot2` and whatever the
 geometry needs. The plotting script reads its data back from `artifacts_dir` at the top.
 Keep it to 50–80 lines, one figure per script.
 

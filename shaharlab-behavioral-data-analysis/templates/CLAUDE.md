@@ -1,7 +1,7 @@
 # Lab rules for this project
 
-<!-- Lab rules version: 0.0.2 -->
-**Lab rules: 0.0.2** (beta) · Shahar-Lab, Tel Aviv University · refresh with the `project-setup` skill.
+<!-- Lab rules version: 0.0.3 -->
+**Lab rules: 0.0.3** (beta) · Shahar-Lab, Tel Aviv University · refresh with the `project-setup` skill.
 
 This file is the project's constitution. It is in context on every request, so it holds the
 rules that apply to all work here and nothing that applies to only one kind of job. The craft —
@@ -77,16 +77,18 @@ Every job writes into exactly one job-folder, shaped like this:
 [job-folder]/
 ├── code/        short numbered R scripts, one step each
 ├── artifacts/   machine-readable intermediates (.rds, .csv) — the researcher never opens these
-├── output/      human-facing results: figures, tables, reports, manuscript excerpts
+├── output/      human-facing results: the reports and figures the researcher opens
 ├── main.R       the orchestrator: setup, paths, then one source() per step
 └── summary.md   the notebook: what was decided, and later what was found
 ```
 
-- A `code/` script carries a two-digit prefix giving its position in `main.R`. Every file it
-  writes to `output/` takes that same prefix. Inserting a step renumbers what follows, in the
-  same edit.
-- `preprocessing/` is the only job-folder with subfolders in `output/`:
-  `reports-collected/`, `reports-raw/`, `reports-processed/`.
+- A `code/` script carries a two-digit prefix giving its position in `main.R`. Every
+  figure and preprocessing report it writes takes that same prefix. Inserting a step renumbers
+  what follows, in the same edit.
+- `output/` of an `analysis/` or `simulation/` job-folder holds one HTML file, the Output Report
+  `[job-folder].html`, and its figures in `figures/`. The `jobfolder-output-report` skill builds it.
+- `output/` of `preprocessing/` holds `reports-collected/`, `reports-raw/` and
+  `reports-processed/`.
 - `models/` job-folders are the one exception to this shape — they hold only the model's three files.
 
 ### How many job-folders is the work?

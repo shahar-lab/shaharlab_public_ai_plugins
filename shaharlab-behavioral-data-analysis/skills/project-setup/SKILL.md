@@ -97,7 +97,9 @@ The project's copy of the rules carries a version line near the top:
    model, `summary-descriptives.md` for tables and figures of the sample,
    `summary-preprocessing.md`, or `summary-recovery.md` — and fill it from the approved
    specification. Leave Findings empty.
-4. Put the researcher's approved cutoffs into `main.R`'s `#### SETUP ####` as named variables,
+4. For `analysis/` and `simulation/`, add the three report files and choose `bar_colour`, as the
+   `jobfolder-output-report` skill says.
+5. Put the researcher's approved cutoffs into `main.R`'s `#### SETUP ####` as named variables,
    one per criterion.
 
 ## Cloning a job-folder
@@ -109,10 +111,12 @@ is a way the clone silently reports the old result.
    researcher says otherwise. `summary.md` is written fresh from the new specification.
 2. **Leave `artifacts/` and `output/` empty.** An old `.rds` fit carried across reads as a result
    of the new model. This is the one failure a clone invites.
-3. **Re-point every path in the cloned `main.R`.** `code_dir`, `artifacts_dir` and `output_dir`
-   all carry the old folder name. A clone that keeps them writes into the folder it came from.
+3. **Re-point the cloned `main.R`.** `job_name` carries the old folder name, and every path is built
+   from it. In an older `main.R` each path carries the name itself. A clone that keeps the old name
+   writes into the folder it came from.
 
-Then set the new model name and formula in the headers, from the approved specification.
+Give the clone a new `bar_colour`. When the source has no Output Report, convert the clone and leave
+the source as it is. The `jobfolder-output-report` skill covers both. Then set the new model name and formula in the headers, from the approved specification.
 
 ---
 

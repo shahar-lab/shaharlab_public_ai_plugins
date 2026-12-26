@@ -10,7 +10,7 @@ Every term Shahar-Lab uses in one place. Alphabetical.
 | **collected-data** | The data exactly as the testing machine produced it. Read-only, forever. |
 | `code/` | The numbered R scripts of a job-folder, one step each, 50–80 lines. |
 | **Confirm** | The level for a change to a reserved value in a folder that exists: one sentence, one yes. |
-| **craft skill** | A skill that knows how to make one deliverable: `preprocessing`, `figures`, `bayesian-regression`, `descriptives`, `computational-models`, `simulation-studies`. `project-setup` and `code-walkthrough` sit beside them as utilities, and `malka` is the protocol. |
+| **craft skill** | A skill that knows how to make one deliverable: `preprocessing`, `figures`, `bayesian-regression`, `descriptives`, `computational-models`, `simulation-studies`, `jobfolder-output-report`. `project-setup` and `code-walkthrough` sit beside them as utilities, and `malka` is the protocol. |
 | **Direct** | The level for everything else: questions, fixes, renames, labels. Just done. |
 | **fitting code** | The file in a `models/` folder that estimates parameters from behaviour. Preferably Stan. |
 | **generative code** | The file in a `models/` folder that simulates behaviour from parameters. Preferably R. |
@@ -24,6 +24,7 @@ Every term Shahar-Lab uses in one place. Alphabetical.
 | `main.R` | A job-folder's orchestrator: setup, paths, then one `source()` per step. You run this. |
 | **Malka** | The build protocol: interview, one approval, write, hand back. |
 | **Model Walkthrough** | The page in each `models/` folder, `<model_name>_walkthrough.md`, that explains the model step by step: its objects, its starting values, and its equations on each trial. |
+| **Output Report** | The one HTML file in the `output/` of an `analysis/` or `simulation/` job-folder. It has a menu of pages, and a Figures and a Tables tab on each. |
 | **processed-data** | Raw data after exclusions and calculated columns. What analyses read. |
 | **raw-data** | Collected data tidied: real columns only, correct classes, proper `NA`. Shareable. |
 | **researcher** | You. |
