@@ -55,14 +55,14 @@ has no report yet. The examples in `references/` end at `save_figure()`; add the
 `save_page()` call after it.
 
 ```r
-save_figure(p, "04_posterior_effect", width = 10, height = 8)
+save_figure(p, "04_posterior_effect", width = 10, height = 4)
 ```
 
 In `preprocessing/`, call `ggsave()` once for each format and save to `output_dir`. In `takeaways/`, save where the researcher asked.
 
 Change width or height only when the researcher asks, or when a geometry states its own
-canvas — a posterior plot is 10 × 4, because height there carries no information, and a
-multi-panel composite goes back to 10 × 8.
+canvas. A posterior does: each of its panels is a third as high as it is wide, because height there
+carries no information, and `references/posterior.md` gives the canvas for any number of panels.
 
 After exporting, open the PDF: it is a vector file, so it zooms without artefacts, and every
 label on it is readable at manuscript size (10–12 pt).

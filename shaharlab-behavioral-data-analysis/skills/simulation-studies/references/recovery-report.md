@@ -12,11 +12,18 @@ deliverable. The checks named here are the six in `reading-recovery.md`.
 | Population recovery | one panel per population **location** (`mu_*`) and **scale** (`sigma_*`): posterior density with median and credible interval, mathematical strip labels (`mu[alpha]` via `label_parsed`), and a vertical dotted blue line at the true value — the figures skill's posterior reference | check 5 |
 | Individual recovery | one panel per parameter: true vs recovered (posterior median unless the specification says otherwise), with an OLS line and Pearson *r* — the figures skill's scatter reference, same-scale case | checks 2, 3, 4 and 6 |
 
-For the population page, start from long draws plus a `true_value` column:
+For the population page, start from long draws plus a `true_value` column. Lay the panels out with
+one row per model parameter, its location on the left and its scale on the right. `label` is a factor
+whose levels run in that order: `mu[alpha]`, `sigma[alpha]`, `mu[beta]`, `sigma[beta]`.
 
 ```r
+stat_slab(fill = "gray80", normalize = "panels") +   # every panel reaches the same height
 geom_vline(aes(xintercept = true_value), linetype = "dotted",
-           colour = "blue", linewidth = 0.8)
+           colour = "blue", linewidth = 0.8) +
+facet_wrap(~ label, ncol = 2, scales = "free_x", labeller = label_parsed) +
+theme(aspect.ratio = 1/3)
+
+save_figure(p, "08_population_recovery", width = 10, height = 2.5 * n_parameters)   # one row each
 ```
 
 ## A Word document, on request

@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [0.0.4] — 2026-12-27
+
+- `figures`: every posterior panel is a third as high as it is wide, alone or in a composite. The
+  canvas follows the number of rows; a composite was always 10 × 8 before, which made posteriors
+  side by side tall.
+- `simulation-studies`: the population page of a recovery study has one row per parameter, and every
+  posterior on it reaches the same height.
+
 ## [0.0.3] — 2026-12-26
 
 Projects should run a refresh ("refresh the Shahar-Lab rules") to receive the new `output/` rule.

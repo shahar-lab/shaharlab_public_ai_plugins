@@ -52,7 +52,7 @@ The three `code/` files are copied from `${CLAUDE_PLUGIN_ROOT}/templates/output-
 One script makes one page: one figure, usually with several panels, and the tables behind it.
 
 ```r
-save_figure(p, "04_reward_effect", width = 10, height = 8)
+save_figure(p, "04_reward_effect", width = 10, height = 4)
 save_page(
   "04_reward_effect", "Reward effect",
   sentence = sprintf("%d participants. Median effect of reward on staying: %.2f.", n_participants, median(draws)),

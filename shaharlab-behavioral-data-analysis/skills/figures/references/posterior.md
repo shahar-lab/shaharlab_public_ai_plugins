@@ -26,8 +26,12 @@ possible space the posterior occupies.
 
 ## The rules
 
-- **Canvas** — 10 × 4 inches, overriding the 10 × 8 default. Height here is an arbitrary
-  scale; width is where the values are read.
+- **Panel shape** — every posterior panel is a third as high as it is wide, alone or in a
+  composite: `theme(aspect.ratio = 1/3)`. Height here is an arbitrary scale; width is where the
+  values are read.
+- **Canvas** — 10 inches wide, overriding the 10 × 8 default. Stack the panels in one column at
+  4 inches per row, so a single posterior is 10 × 4. From four panels on, use two columns at 2.5
+  inches per row, with the annotation at `size = 2.6`.
 - **Zero line** — on an effect posterior only:
   `geom_vline(xintercept = 0, linetype = "dashed", colour = "grey40", linewidth = 0.7)`.
 - **Credible interval** — one interval at `.width = 0.90`.
@@ -73,6 +77,7 @@ p <- ggplot(df, aes(x = theta, y = 0)) +
            hjust = -0.05, vjust = 1.4, size = 3.2, colour = "grey40") +
   theme_minimal(base_size = 13) +
   theme(
+    aspect.ratio = 1/3,
     panel.grid   = element_blank(),
     axis.title.y = element_blank(), axis.text.y  = element_blank(),
     axis.ticks.y = element_blank(), axis.line.y  = element_blank(),
@@ -117,6 +122,7 @@ p <- ggplot(df, aes(x = theta, y = 0, fill = group, colour = group)) +
   scale_colour_manual(values = pal, guide = "none") +
   theme_minimal(base_size = 13) +
   theme(
+    aspect.ratio = 1/3,
     panel.grid   = element_blank(),
     axis.title.y = element_blank(), axis.text.y  = element_blank(),
     axis.ticks.y = element_blank(), axis.line.y  = element_blank(),
@@ -130,10 +136,9 @@ p <- ggplot(df, aes(x = theta, y = 0, fill = group, colour = group)) +
 ```
 
 A composite of condition means (non-effect: no zero line, median only) above their difference
-(effect: symmetric, zero line, pd) is the common two-panel figure. Assemble it with patchwork,
-tag it per the figures skill, and export the composite at 10 × 8 rather than the single
-posterior's 10 × 4 — the second panel needs the height. `plot-posterior.png` beside this file
-is a rendered example of it, drawn from invented data.
+(effect: symmetric, zero line, pd) is the common two-panel figure. Assemble it with patchwork and
+tag it per the figures skill; its two rows make it 10 × 8. `plot-posterior.png` beside this file is
+a rendered example of it, drawn from invented data.
 
 ## Ask before writing
 

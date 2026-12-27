@@ -1,6 +1,6 @@
 # Shahar-Lab Behavioral Data Analysis
 
-> **Beta, version 0.0.3.** An early release for people who want to try it and tell us what
+> **Beta, version 0.0.4.** An early release for people who want to try it and tell us what
 > breaks. Skills, names and rules may change between versions. Check every analysis yourself.
 > [Report a problem](https://github.com/shahar-lab/shaharlab_public_ai_plugins/issues).
 
